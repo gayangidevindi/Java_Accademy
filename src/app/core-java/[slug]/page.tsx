@@ -9,6 +9,7 @@ import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import remarkGfm from 'remark-gfm'
 import { useMDXComponents } from '../../../../mdx-components'
+import AIQuiz from '@/components/tutorial/AIQuiz'
 
 const MODULE_SLUG = 'core-java' // change to 'servlets' / 'jdbc' in those files
 
@@ -56,6 +57,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         </p>
         <h1 className="mb-6 text-4xl font-extrabold">{currentTopic.title}</h1>
         {content}
+        <div className="mt-8">
+          <AIQuiz moduleTitle={mod.title} topicTitle={currentTopic.title} moduleSlug={mod.slug} topicSlug={currentTopic.slug} />
+        </div>
         <LessonNav moduleSlug={MODULE_SLUG} currentTopic={currentTopic} prevTopic={prevTopic} nextTopic={nextTopic} />
       </article>
       <TableOfContents />

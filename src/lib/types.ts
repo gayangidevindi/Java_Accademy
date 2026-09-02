@@ -20,6 +20,7 @@ export interface QuizQuestion {
   options: string[]
   correctAnswer: number
   explanation?: string
+  difficulty?: 'easy' | 'medium' | 'hard'
 }
 
 export interface ProgressState {
