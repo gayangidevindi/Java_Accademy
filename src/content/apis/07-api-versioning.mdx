@@ -1,0 +1,43 @@
+## Why APIs Need Versions
+
+An API version protects existing clients while a contract evolves. **Versioning** is useful when a response shape, validation rule, or behavior must change incompatibly. A version should represent a supported contract, not every small implementation change.
+
+## Versioning a Representation
+
+A versioned response can make the contract explicit while the service internally uses a shared domain model. The public representation should include only fields the client is meant to rely on.
+
+```java
+public record CourseResponseV2(long id, String title, int completedLessons, int totalLessons) {
+    public double completionRatio() {
+        return totalLessons == 0 ? 0.0 : (double) completedLessons / totalLessons;
+    }
+
+    public static void main(String[] arguments) {
+        CourseResponseV2 course = new CourseResponseV2(12, "Servlets", 6, 12);
+        System.out.println(course.completionRatio());
+    }
+}
+```
+
+## Versioning Strategies
+
+| Strategy | Example | Strength |
+|---|---|---|
+| URL path | `/api/v2/courses` | Easy to see and route |
+| Header | `Accept: application/vnd.academy.v2+json` | Keeps URLs stable |
+| Query parameter | `/courses?version=2` | Simple to try |
+| No version | Compatible evolution only | Lowest overhead |
+
+## Common Mistake and Practices
+
+> **Common Mistake:** Creating a new version for every additive field. Adding optional fields is often backward compatible and does not need a new contract.
+
+- Version only breaking changes.
+- Publish migration guidance.
+- Track client usage before retiring versions.
+- Keep old versions isolated and tested.
+- Use semantic compatibility rules consistently.
+
+## Real-World Use Case
+
+A mobile application continues using API v1 while a web client adopts v2 with richer progress fields. Usage metrics tell the team when v1 can be retired safely.

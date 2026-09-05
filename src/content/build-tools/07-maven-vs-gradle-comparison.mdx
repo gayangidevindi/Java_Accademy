@@ -1,0 +1,51 @@
+## Two Common Java Build Tools
+
+**Maven** and **Gradle** both compile, test, package, and publish Java applications. Maven emphasizes convention and XML project metadata, while Gradle uses a programmable DSL and a flexible task model. The best choice depends on team familiarity, build complexity, and ecosystem needs.
+
+## Equivalent Build Concepts
+
+A build tool should make the same core Java workflow repeatable regardless of syntax.
+
+```java
+public class ReleaseArtifact {
+    private final String name;
+    private final String version;
+
+    public ReleaseArtifact(String name, String version) {
+        this.name = name;
+        this.version = version;
+    }
+
+    public String coordinate() {
+        return name + ":" + version;
+    }
+
+    public static void main(String[] arguments) {
+        System.out.println(new ReleaseArtifact("academy-api", "2.1.0").coordinate());
+    }
+}
+```
+
+## Comparison Table
+
+| Concern | Maven | Gradle |
+|---|---|---|
+| Configuration | XML `pom.xml` | Groovy or Kotlin DSL |
+| Convention | Strong and predictable | Flexible and customizable |
+| Performance | Reliable defaults | Strong incremental and cached builds |
+| Learning curve | Familiar lifecycle | More concepts and options |
+| Best fit | Conventional projects | Complex or customized builds |
+
+## Common Mistake and Practices
+
+> **Common Mistake:** Choosing a tool because one build file looks shorter. Build speed, plugin support, onboarding cost, and reproducibility matter more than the number of configuration lines.
+
+- Standardize the wrapper and tool version.
+- Measure builds before optimizing them.
+- Prefer conventions over clever customization.
+- Document non-obvious build decisions.
+- Keep CI commands consistent with local commands.
+
+## Real-World Use Case
+
+A large organization keeps Maven for conventional Spring services and uses Gradle for a shared multi-project platform with custom code generation. Both pipelines publish tested versioned artifacts.

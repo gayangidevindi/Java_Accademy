@@ -17,6 +17,7 @@ const QUIZ_STORAGE_KEY = (moduleSlug: string, topicSlug: string) => `quiz-score:
 export default function AIQuiz({ moduleTitle, topicTitle, moduleSlug, topicSlug }: AIQuizProps) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadingMessage, setLoadingMessage] = useState('Loading quiz questions...')
   const [error, setError] = useState('')
   const [bestScore, setBestScore] = useState<number | null>(null)
   const [quizVersion, setQuizVersion] = useState(0)
@@ -38,8 +39,9 @@ export default function AIQuiz({ moduleTitle, topicTitle, moduleSlug, topicSlug 
   }, [moduleSlug, topicSlug, quizVersion])
 
   useEffect(() => {
-    const generateQuiz = async () => {
+    const generateQuiz = async (isRetry = false): Promise<void> => {
       setLoading(true)
+      setLoadingMessage('Loading quiz questions...')
       setError('')
 
       try {
@@ -51,7 +53,13 @@ export default function AIQuiz({ moduleTitle, topicTitle, moduleSlug, topicSlug 
 
         if (!res.ok) {
           const data = await res.json().catch(() => ({}))
-          throw new Error(data.error || 'Failed to generate quiz.')
+          const requestError = new Error(data.error || 'Failed to generate quiz.') as Error & {
+            status?: number
+            retryAfter?: number
+          }
+          requestError.status = res.status
+          requestError.retryAfter = data.retryAfter
+          throw requestError
         }
 
         const data = await res.json()
@@ -61,6 +69,22 @@ export default function AIQuiz({ moduleTitle, topicTitle, moduleSlug, topicSlug 
 
         setQuestions(data.questions)
       } catch (err) {
+        const requestError = err as Error & { status?: number; retryAfter?: number }
+
+        if (!isRetry) {
+          if (requestError.status === 429) {
+            const retryAfterValue = requestError.retryAfter
+            const retryAfter = typeof retryAfterValue === 'number' && Number.isFinite(retryAfterValue) && retryAfterValue >= 0
+              ? retryAfterValue
+              : 15
+            setLoadingMessage('Please wait, generating your quiz...')
+            await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000))
+          }
+
+          await generateQuiz(true)
+          return
+        }
+
         setError(err instanceof Error ? err.message : 'Something went wrong while generating the quiz.')
         setQuestions([])
       } finally {
@@ -107,7 +131,7 @@ export default function AIQuiz({ moduleTitle, topicTitle, moduleSlug, topicSlug 
 
       {loading && (
         <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-6 text-center text-sm text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
-          Loading quiz questions...
+          {loadingMessage}
         </div>
       )}
 

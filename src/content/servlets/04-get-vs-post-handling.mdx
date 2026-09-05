@@ -1,0 +1,56 @@
+## Choosing GET and POST
+
+**GET** requests retrieve a resource and place parameters in the URL, while **POST** requests submit data in the request body. The distinction matters for caching, bookmarking, privacy, and the way a server processes a request. A servlet should select the method that matches the action a client is performing.
+
+## Handling Both Methods
+
+Override `doGet` and `doPost` on the same servlet when a page displays a form and then processes its submission. Keep the two flows explicit so readers and clients can understand the contract.
+
+```java
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+public class SearchServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String searchTerm = request.getParameter("q");
+        response.setContentType("text/plain;charset=UTF-8");
+        response.getWriter().println("Searching for: " + searchTerm);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String emailAddress = request.getParameter("email");
+        response.sendRedirect("/signup-success?email=" + emailAddress);
+    }
+}
+```
+
+## Method Comparison
+
+| Aspect | GET | POST |
+|---|---|---|
+| Typical purpose | Read data | Create or change data |
+| Parameters | Query string | Request body |
+| Bookmarkable | Yes | Usually no |
+| Cacheable | Often | Rarely |
+| Sensitive data | Avoid in URL | Prefer request body with HTTPS |
+
+## Common Mistake and Practices
+
+> **Common Mistake:** Using GET for an operation that changes server state. Browsers, crawlers, or refreshes may repeat GET requests, so state-changing work belongs behind POST or another appropriate method.
+
+- Validate parameters before using them.
+- Encode redirect parameters safely.
+- Use HTTPS for credentials and personal data.
+- Return a clear status code for invalid requests.
+- Use Post/Redirect/Get after successful form submission.
+
+## Real-World Use Case
+
+A product search page uses GET so a result URL can be shared, while an account registration form uses POST so submitted data is placed in the request body and the action is not accidentally repeated by a bookmarked URL.

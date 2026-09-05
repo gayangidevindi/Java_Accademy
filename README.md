@@ -1,279 +1,228 @@
 # Java Academy
 
-An interactive learning platform for mastering Java programming, designed to help developers learn core Java concepts, APIs, JDBC, microservices, servlets, and build tools through comprehensive tutorials and interactive quizzes.
+Java Academy is an interactive Java learning platform built with Next.js, TypeScript, Tailwind CSS, and MDX. It combines structured lessons, Java examples, progress tracking, search, theme support, an AI tutor, and generated knowledge-check quizzes.
 
-## 📋 Table of Contents
+## Features
 
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Technology Stack](#technology-stack)
-- [Getting Started](#getting-started)
-- [Available Courses](#available-courses)
-- [Installation](#installation)
-- [Running the Application](#running-the-application)
-- [API Endpoints](#api-endpoints)
-- [Scripts](#scripts)
-- [Project Architecture](#project-architecture)
-- [Contributing](#contributing)
-- [License](#license)
+- Six Java learning modules with 12 lessons each
+- MDX lessons with syntax-highlighted Java examples, tables, callouts, and navigation
+- AI-generated ten-question quizzes powered by Groq
+- AI chat assistant for Java questions
+- Automatic quiz retry for transient failures and delayed retry for Groq rate limits
+- Best-score tracking in browser local storage
+- Light and dark themes
+- Responsive desktop and mobile navigation
+- Search and table-of-contents navigation
 
-## ✨ Features
+## Technology Stack
 
-- **Interactive Learning**: Browse through comprehensive Java tutorials with syntax highlighting
-- **Code Examples**: Rich code examples for every topic with proper formatting
-- **AI-Powered Quiz**: Generate and attempt quizzes powered by AI for testing your knowledge
-- **Chat Support**: Real-time chat widget for asking questions and getting help
-- **Responsive Design**: Mobile-friendly interface for learning on any device
-- **Dark/Light Mode**: Theme support for comfortable reading
-- **Progress Tracking**: Track your learning progress across all topics
-- **Search Functionality**: Quickly find topics and lessons
-- **Table of Contents**: Easy navigation within each lesson
+- Next.js 16 with the App Router
+- React 19
+- TypeScript 5
+- Tailwind CSS 4 with PostCSS
+- MDX through `next-mdx-remote`, `@next/mdx`, and `remark-gfm`
+- Groq SDK for AI chat and quiz generation
+- Lucide React for icons
+- ESLint 9 with `eslint-config-next`
 
-## 📁 Project Structure
+## Requirements
 
-```
-java-academy/
-├── public/                    # Static assets
-│   └── images/               # Image files
-├── src/
-│   ├── app/                  # Next.js app directory
-│   │   ├── globals.css       # Global styles
-│   │   ├── layout.tsx        # Root layout
-│   │   ├── page.tsx          # Home page
-│   │   ├── api/              # API routes
-│   │   │   ├── chat/         # Chat API endpoint
-│   │   │   └── generate-quiz/# Quiz generation endpoint
-│   │   ├── apis/             # REST APIs module
-│   │   ├── build-tools/      # Build Tools module
-│   │   ├── core-java/        # Core Java module
-│   │   ├── jdbc/             # JDBC module
-│   │   ├── microservices/    # Microservices module
-│   │   └── servlets/         # Servlets module
-│   ├── components/           # Reusable React components
-│   │   ├── chat/             # Chat components
-│   │   ├── layout/           # Layout components (Navbar, Sidebar, Footer, MobileNav)
-│   │   ├── tutorial/         # Tutorial components (AIQuiz, CodeBlock, CodeRunner, etc.)
-│   │   └── ui/               # UI components (Badge, Button, Card, Dropdown, etc.)
-│   ├── content/              # MDX content files
-│   │   ├── apis/             # REST API tutorials
-│   │   ├── build-tools/      # Build Tools tutorials
-│   │   ├── core-java/        # Core Java tutorials
-│   │   ├── jdbc/             # JDBC tutorials
-│   │   ├── microservices/    # Microservices tutorials
-│   │   └── servlets/         # Servlets tutorials
-│   ├── hooks/                # Custom React hooks
-│   │   ├── useLocalStorage.ts # Local storage hook
-│   │   ├── useProgress.ts    # Progress tracking hook
-│   │   └── useTheme.ts       # Theme management hook
-│   └── lib/                  # Utility functions and constants
-│       ├── constants.ts      # App constants
-│       ├── mdx.ts            # MDX processing utilities
-│       ├── progress.ts       # Progress tracking utilities
-│       ├── types.ts          # TypeScript type definitions
-│       └── utils.ts          # General utilities
-├── next.config.ts            # Next.js configuration
-├── tsconfig.json             # TypeScript configuration
-├── postcss.config.mjs         # PostCSS configuration
-├── eslint.config.mjs          # ESLint configuration
-├── package.json              # Project dependencies
-└── README.md                 # This file
+- Node.js 20 or newer is recommended
+- npm
+- A Groq API key for the chat assistant and AI quiz generation
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
 ```
 
-## 🛠️ Technology Stack
+Create `.env.local` in the project root:
 
-- **Framework**: [Next.js](https://nextjs.org/) 14+ (React framework)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: CSS Modules with PostCSS
-- **Content**: MDX (Markdown + JSX) for rich content
-- **State Management**: React Hooks
-- **Storage**: Browser Local Storage
-- **API**: RESTful API with Next.js Route Handlers
-- **Code Formatting**: Prettier
-- **Linting**: ESLint
-- **Font Optimization**: Next.js Font Optimization with Geist
+```env
+GROQ_API_KEY=your_groq_api_key
+```
 
-## 🚀 Getting Started
+The key is used only by server-side route handlers. Do not prefix it with `NEXT_PUBLIC_` or expose it in client-side code.
 
-### Prerequisites
-
-- Node.js 18.x or higher
-- npm or yarn package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd java-academy
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. **Create environment variables** (if needed)
-   ```bash
-   cp .env.example .env.local
-   ```
-
-## ▶️ Running the Application
-
-### Development Mode
-Start the development server with hot-reload:
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-The application will be available at [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000).
 
-### Production Build
-Build the application for production:
+## Production Commands
 
 ```bash
 npm run build
-```
-
-Run the production build:
-
-```bash
 npm start
 ```
 
-### Linting
-Check code quality with ESLint:
+Available npm scripts:
 
-```bash
-npm run lint
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create an optimized production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## Curriculum
+
+Every module contains 12 ordered lessons. Lesson metadata is defined in `src/lib/constants.ts`, and matching MDX files live under `src/content/`.
+
+### Core Java
+
+Introduction to Java, JVM, Variables and Data Types, Control Flow Statements, Classes and Objects, Object-Oriented Programming, Types of Class, Access Modifiers, Exception Handling, Multithreading, Synchronization, and Collections Framework.
+
+### Servlets
+
+Introduction to Servlets, Servlet Lifecycle, Request and Response Objects, GET vs POST Handling, Session Management, Cookies in Servlets, RequestDispatcher, Servlet Filters, Servlet Listeners, Forms and File Uploads, JSP Integration, and Deployment Best Practices.
+
+### JDBC
+
+Introduction to JDBC, JDBC Architecture and Drivers, Database Connections, Statement vs PreparedStatement, CRUD Operations, ResultSet Handling, Transactions, Batch Processing, Connection Pooling, CallableStatement, JDBC Exception Handling, and the DAO Pattern.
+
+### Microservices
+
+Introduction to Microservices, Monolith vs Microservices, Spring Boot Basics, REST Controllers, Dependency Injection, Service Communication, API Gateway, Service Discovery, Circuit Breakers, Centralized Configuration, Docker Containers, and Monitoring and Logging.
+
+### Build Tools
+
+Introduction to Build Tools, Maven and `pom.xml`, Maven Dependency Management, Maven Lifecycle and Plugins, Gradle Basics, `build.gradle`, Maven vs Gradle, Multi-Module Projects, Dependency Scopes, Build Profiles, Continuous Integration, and Artifact Publishing.
+
+### APIs
+
+Introduction to REST, HTTP Methods and Status Codes, JSON with Jackson, RESTful Endpoint Design, Request Validation, API Exception Handling, API Versioning, JWT Authentication and Authorization, Rate Limiting, Pagination and Filtering, OpenAPI/Swagger, and Postman Testing.
+
+## API Routes
+
+### `POST /api/chat`
+
+Sends chat messages to the Java tutor.
+
+Request body:
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "Explain Java interfaces." }
+  ]
+}
 ```
 
-## 📚 Available Courses
+Successful response:
 
-The platform offers 6 comprehensive learning modules:
+```json
+{
+  "reply": "An interface defines a contract..."
+}
+```
 
-### 1. **Core Java**
-   - Introduction to Java
-   - JVM (Java Virtual Machine)
-   - Variables and Data Types
-   - Control Flow Statements
-   - Classes and Objects
-   - Object-Oriented Programming
-   - Types of Classes
-   - Access Modifiers
-   - Exception Handling
-   - Multithreading
-   - Synchronization
-   - Collections Framework
+### `POST /api/generate-quiz`
 
-### 2. **APIs (REST)**
-   - Introduction to REST
-   - JSON Serialization
-   - OpenAPI Documentation
+Generates ten validated multiple-choice questions for a lesson.
 
-### 3. **JDBC (Java Database Connectivity)**
-   - Introduction to JDBC
-   - Connecting to Database
-   - CRUD Operations
+Request body:
 
-### 4. **Microservices**
-   - Introduction to Microservices
-   - Spring Boot Basics
-   - REST Controllers
-   - Service Communication
+```json
+{
+  "moduleTitle": "JDBC",
+  "topicTitle": "Stored Procedures with CallableStatement"
+}
+```
 
-### 5. **Servlets**
-   - Introduction to Servlets
-   - Servlet Lifecycle
-   - Request and Response
+Successful responses contain a `questions` array. Each question has four options, a zero-based `correctAnswer`, an explanation, and a difficulty value.
 
-### 6. **Build Tools**
-   - Introduction to Build Tools
-   - Maven Basics
-   - Gradle Basics
+Groq rate limits return HTTP `429` with a retry delay:
 
-## 🔌 API Endpoints
+```json
+{
+  "error": "Rate limit reached, please wait a moment.",
+  "retryAfter": 15
+}
+```
 
-### Chat API
-- **POST** `/api/chat`
-  - Description: Send a message to the AI chat assistant
-  - Body: `{ message: string }`
-  - Response: AI-generated response
+The client keeps the loading state visible, waits for the supplied delay, and retries once. Other failed requests also receive one automatic retry before the error UI is shown.
 
-### Quiz Generation
-- **POST** `/api/generate-quiz`
-  - Description: Generate a quiz based on lesson content
-  - Body: `{ topic: string, level: string }`
-  - Response: Generated quiz questions and answers
+## Project Structure
 
-## 📝 Scripts
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── chat/route.ts
+│   │   └── generate-quiz/route.ts
+│   ├── apis/
+│   ├── build-tools/
+│   ├── core-java/
+│   ├── jdbc/
+│   ├── microservices/
+│   ├── servlets/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── chat/
+│   ├── layout/
+│   ├── tutorial/
+│   └── ui/
+├── content/
+│   ├── apis/
+│   ├── build-tools/
+│   ├── core-java/
+│   ├── jdbc/
+│   ├── microservices/
+│   └── servlets/
+├── hooks/
+└── lib/
+```
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Fix ESLint issues
+Important files:
 
-## 🏗️ Project Architecture
+- `src/lib/constants.ts`: module and topic metadata
+- `src/lib/mdx.ts`: lesson loading and MDX processing
+- `src/lib/types.ts`: shared TypeScript types
+- `src/components/tutorial/AIQuiz.tsx`: quiz loading, retry, scoring, and display
+- `src/components/tutorial/Quiz.tsx`: quiz interaction and answer feedback
+- `src/app/api/chat/route.ts`: Groq chat endpoint
+- `src/app/api/generate-quiz/route.ts`: validated Groq quiz endpoint
 
-### Components Architecture
-- **Navbar**: Main navigation bar with logo and links
-- **Sidebar**: Left sidebar for module navigation
-- **Footer**: Footer with links and information
-- **ChatWidget**: Floating chat widget for AI assistance
-- **Tutorial Components**: Lesson, quiz, and code display components
-- **UI Components**: Reusable Button, Card, Badge, Dropdown components
+## Adding or Editing Lessons
 
-### Content Management
-- Content is stored as MDX files in `src/content/`
-- Each module has dedicated content files numbered sequentially
-- Dynamic routing with `[slug]` for individual lessons
+1. Add or update a topic in the relevant module in `src/lib/constants.ts`.
+2. Create the matching file in `src/content/<module-slug>/`.
+3. Use a two-digit order prefix, for example `04-request-validation.mdx`.
+4. Use the exact topic slug after the prefix.
+5. Start lesson content with an H2 heading; the page supplies the title automatically.
+6. Keep lesson examples and explanations focused on the topic.
 
-### State Management
-- React hooks for local component state
-- Custom hooks for theme, progress, and storage
-- Local storage for persisting user progress
+For a new topic with order `4` and slug `request-validation`, the expected file is:
 
-### API Layer
-- Route handlers in `src/app/api/`
-- RESTful endpoints for chat and quiz generation
-- Extensible for additional API routes
+```text
+src/content/apis/04-request-validation.mdx
+```
 
-## 🤝 Contributing
+## Development Notes
 
-Contributions are welcome! Please follow these guidelines:
+- AI features require `GROQ_API_KEY`; lessons and navigation do not.
+- Quiz scores are stored locally under a module/topic-specific browser storage key.
+- The API validates the quiz shape before returning questions to the client.
+- The Groq route logs malformed-response diagnostics server-side without returning raw model output to users.
+- Keep secrets in `.env.local` and out of source control.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Commit your changes (`git commit -m 'Add amazing feature'`)
-5. Push to the branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
+## Contributing
 
-## 📄 License
+1. Create a feature branch.
+2. Make focused changes.
+3. Run `npm run build` and `npm run lint` when applicable.
+4. Verify lesson slugs and filenames match.
+5. Open a pull request with a concise description and testing notes.
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+## License
 
-## 📞 Support
-
-For support, questions, or feedback, please:
-- Open an issue on GitHub
-- Use the built-in chat widget on the platform
-- Check the FAQ section in the documentation
-
-## 🔗 Links
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [TypeScript Documentation](https://www.typescriptlang.org/docs)
-- [MDX Documentation](https://mdxjs.com/)
-- [Learn Next.js](https://nextjs.org/learn)
-
----
-
-**Happy Learning!** 🎓
+No license file is currently included in the repository. Add an explicit license before distributing the project publicly.
